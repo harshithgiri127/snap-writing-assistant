@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Snapdeal Writing Assistant - test page</title>
+<style>
+ body{font:14px Arial,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#222}
+ h2{margin:28px 0 6px;font-size:16px}
+ .box{border:1px solid #bbb;border-radius:6px;min-height:170px;padding:10px;outline:none;background:#fff}
+ textarea{width:100%;height:170px;padding:10px;font:14px Arial}
+ iframe{width:100%;height:190px;border:1px solid #bbb;border-radius:6px}
+ .note{color:#666;font-size:12px}
+ .toolbar{border:1px solid #bbb;border-bottom:0;padding:6px;background:#f6f6f6;border-radius:6px 6px 0 0;font-size:12px}
+</style></head>
+<body>
+<h1>Snapdeal Writing Assistant &mdash; test page</h1>
+<p class="note">Click inside any box below. A small bar with <b>Check / Polish / Templates</b> should appear at the bottom-right of the box. Paste the sample text and try the buttons.</p>
+<pre class="note" style="white-space:pre-wrap;background:#fafafa;border:1px dashed #ccc;padding:8px">Sample text to paste:
+
+dear umakanth bojjalwar
+
+i recieve ur mail and we has forwarded your account detials to our team. they will get back to you at the earliest along with the refund processing details  and sorry for inconvenience.Kindly revert back asap!!
+
+Thanks for contacting us , we wil check a order status and tell you .. If you require any further assistance feel free to reply to this mail</pre>
+
+<h2>1. Rich-text box (like an email composer)</h2>
+<div class="toolbar">B &nbsp; <i>I</i> &nbsp; <u>U</u> &nbsp; (pretend toolbar)</div>
+<div class="box" id="rich" contenteditable="true" style="border-radius:0 0 6px 6px"></div>
+
+<h2>2. Plain text area</h2>
+<textarea id="plain"></textarea>
+
+<h2>3. Editor inside an iframe</h2>
+<iframe id="frame" srcdoc="<body contenteditable='true' style='font:14px Arial;margin:0;padding:10px;min-height:150px'></body>"></iframe>
+</body></html>

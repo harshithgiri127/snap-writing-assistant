@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Snapdeal Writing Assistant</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;width:330px;font:13px Arial,Helvetica,sans-serif;color:#1f2933;background:#fff}
+  header{background:#e40046;color:#fff;padding:12px 14px}
+  header h1{margin:0;font-size:15px}
+  header p{margin:3px 0 0;font-size:11px;opacity:.92}
+  main{padding:12px 14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f0f1f4}
+  .row:last-of-type{border-bottom:0}
+  label.l{font-weight:600}
+  small{display:block;color:#667085;font-size:11px;font-weight:400;margin-top:2px}
+  input[type=text],textarea{width:100%;padding:7px 9px;border:1px solid #d0d5dd;border-radius:7px;font:13px Arial,sans-serif}
+  textarea{height:54px;resize:vertical}
+  .f{margin-top:9px}
+  .f>label{display:block;font-weight:600;margin-bottom:4px}
+  button{cursor:pointer;border:0;border-radius:8px;padding:9px 12px;font:600 13px Arial,sans-serif}
+  .pri{background:#e40046;color:#fff;width:100%;margin-top:12px}
+  .sec{background:#f1f3f7;color:#1f2933;width:100%;margin-top:8px}
+  .saved{color:#067647;font-size:11px;height:14px;margin-top:6px;text-align:center}
+  .keys{margin-top:10px;padding:8px 10px;background:#fafbfc;border-radius:8px;font-size:11.5px;color:#475467;line-height:1.5}
+  details.diag{margin-top:10px;font-size:12px}
+  details.diag summary{cursor:pointer;font-weight:600;color:#475467}
+  .dg{margin-top:6px;padding:8px 10px;background:#fff8e6;border:1px solid #f5d98b;border-radius:8px;line-height:1.5;color:#5b4a00;word-break:break-word}
+  .dg .ok{color:#067647;font-weight:700}.dg .no{color:#b42318;font-weight:700}.dg hr{border:0;border-top:1px solid #f0e2b0;margin:6px 0}
+  /* switch */
+  .sw{position:relative;width:38px;height:22px;flex:none}
+  .sw input{opacity:0;width:0;height:0}
+  .sw span{position:absolute;inset:0;background:#cfd4dc;border-radius:22px;transition:.15s;cursor:pointer}
+  .sw span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
+  .sw input:checked+span{background:#e40046}
+  .sw input:checked+span:before{transform:translateX(16px)}
+</style></head>
+<body>
+<header><h1>Snapdeal Writing Assistant</h1><p>Grammar &amp; punctuation check + email templates. Runs fully offline.</p></header>
+<main>
+  <div class="row"><label class="l">Enabled<small>Show the Check / Templates bar in email boxes</small></label><label class="sw"><input type="checkbox" id="enabled"><span></span></label></div>
+  <div class="row"><label class="l">Live issue count<small>Red number on the Check button while typing</small></label><label class="sw"><input type="checkbox" id="liveCount"><span></span></label></div>
+  <div class="row"><label class="l">Add sign-off by default<small>“Regards, &lt;your name&gt;” when inserting a template</small></label><label class="sw"><input type="checkbox" id="signoff"><span></span></label></div>
+  <div class="f"><label for="agent">Your name (for sign-off)</label><input type="text" id="agent" placeholder="e.g. Harshith"></div>
+  <div class="f"><label for="sites">Only work on these sites <small style="display:inline">(optional, one per line)</small></label><textarea id="sites" placeholder="Leave empty to work everywhere&#10;e.g. kapture.cx"></textarea></div>
+  <button class="pri" id="manage">Manage email templates</button>
+  <div class="saved" id="saved"></div>
+  <details class="diag"><summary>Bar not showing? Check this page</summary><div id="diag" class="dg">Checking…</div></details>
+  <div class="keys"><b>Shortcuts</b><br>Alt+Shift+G &nbsp;open Check<br>Alt+Shift+T &nbsp;open Templates<br>Esc &nbsp;close the panel</div>
+</main>
+<script src="popup.js"></script>
+</body></html>
